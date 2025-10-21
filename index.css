@@ -1,0 +1,655 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+/* --- keep your existing nav styles, then add/override below --- */
+nav{
+  background-color: white;
+  overflow: visible; /* allow dropdowns */
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 6rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  align-items: center;
+  position: relative;
+  z-index: 50;
+}
+
+nav h1{
+  font-size: 1.2rem;
+  margin: 0;
+  /* font-family: "Condiment", sans-serif; */
+  line-height: 100%;
+}
+
+/* hamburger button (mobile) */
+#hamburger{
+  display: none; /* hidden on desktop */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  margin-left: 1rem;
+}
+.hamburger-bar{
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #111;
+  margin: 4px 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* nav list (desktop default) */
+nav ul{
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* links */
+nav ul li a{
+  text-decoration: none;
+  color: black;
+  transition: color 0.3s ease;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+}
+
+/* cart button styling (kept) */
+nav button#cart-button{
+  background-color: #007BFF;
+  color: white;
+  border: none;
+  padding: 6px 15px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+nav button#cart-button a{
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+}
+
+/* --- Dropdown (desktop) --- */
+.nav-item {
+  position: relative;
+}
+
+/* Submenu base */
+.submenu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  background: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  list-style: none;
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms;
+  pointer-events: none;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+}
+
+/* style items inside submenu */
+.submenu li {
+  padding: 0;
+}
+.submenu li a {
+  display: block;
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* show submenu on hover (desktop) */
+@media (hover: hover) and (min-width: 769px) {
+  .nav-item:hover > .submenu,
+  .nav-item:focus-within > .submenu {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+/* --- Mobile responsive styles --- */
+@media (max-width: 768px) {
+  nav {
+    padding: 1rem 1rem;
+    height: 0.5rem;
+  }
+
+  /* show hamburger on mobile */
+  #hamburger {
+    display: block;
+  }
+
+  #cart-button {
+    display: none;
+  }
+
+
+  /* hide desktop horizontal list by default on mobile */
+  nav ul {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    display: block;
+    background: white;
+    margin: 0;
+    padding: 1rem 1rem;
+    transform-origin: top;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 360ms cubic-bezier(.2,.9,.3,1), padding 200ms ease;
+  }
+
+  /* When nav-open: reveal menu — set a large max-height for animation */
+  nav ul.nav-open {
+    max-height: 1000px;
+    padding-bottom: 1.2rem;
+  }
+
+  /* list items stacked */
+  nav ul li {
+    margin: 0.25rem 0;
+  }
+
+  nav ul li a {
+    display: inline-block;
+    padding: 0.6rem 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* Submenu behavior on mobile: inside the stacked menu */
+  .submenu {
+    position: relative;
+    top: 0;
+    left: 0;
+    box-shadow: none;
+    border-radius: 8px;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 320ms ease, opacity 220ms ease, transform 220ms ease;
+    opacity: 0;
+    transform: translateY(-6px);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* when submenu-open class added by JS */
+  .submenu.submenu-open {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    max-height: 900px;
+  }
+
+  /* plus toggle button at start of items with submenu */
+  .sub-toggle {
+    background: transparent;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-left: 8px;
+    vertical-align: middle;
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+  }
+
+  /* show the plus sign with CSS */
+  .sub-toggle::before {
+    content: "+";
+    display: inline-block;
+    font-weight: 700;
+    color: #111;
+    line-height: 1;
+  }
+
+  /* when expanded, show minus sign */
+  .sub-toggle[aria-expanded="true"]::before {
+    content: "−";
+  }
+
+  /* ensure the sub-toggle sits to the right of link visually */
+  .nav-item > a {
+    display: inline-block;
+    width: calc(100% - 38px); /* leave space for toggle */
+  }
+
+  /* style smaller cart button when mobile if needed */
+  nav button#cart-button {
+    padding: 6px 28px;
+    font-size: 14px;
+  }
+}
+
+/* small hover color change */
+nav ul li a:hover { color: #007BFF; }
+
+
+.hero-section{
+  padding: 4rem 2rem;
+  background-image: url(image/amanz-tlJcIAfVgxw-unsplash.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 90vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.2rem;
+}
+
+.hero-section h2{
+    font-size: 48px;
+    margin-bottom: 1rem;
+}
+
+.hero-section button{
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    text-align: center;
+    text-decoration: none;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 2rem;
+}
+
+.popular-products{
+    padding: 3rem 3rem;
+    background-color: #f9f9f9;
+    color: black;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-cards{
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    flex-wrap: wrap;
+    /* padding: 1rem; */
+    justify-content: space-between;
+}
+
+.popular-products h2{
+    font-size: 3rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.product-card{
+    display:  flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 250px;
+    flex: 0 0 auto;
+    padding: 1.2rem;
+    text-align: center;
+}
+
+.product-card button{
+    background-color: #111111;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .hero-section h2{
+      font-size: 3rem;
+  }
+
+  .popular-products{
+      padding: 1rem 1rem;
+  }
+
+  .popular-products h2{
+      font-size: 2.4rem;
+  }
+  
+  .product-cards{
+      flex-direction: column;
+      align-items: center;
+  }
+
+}
+
+.coming-soon{
+    padding: 3rem 2rem;
+    background-color: white;
+    color: white;
+    background-image: url(image/rahul-singh-bhadoriya-9pcuV85Iajg-unsplash.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 90vh;
+    width: 94%;
+    margin: auto;
+    border-radius: 2.1rem;
+}
+
+.coming-soon h2{
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    line-height: 100%;
+}
+
+.coming-soon span{
+    color: white;
+}
+
+.coming-soon p{
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+    .coming-soon h2{
+        font-size: 4rem;
+    }
+
+    .coming-soon p{
+        font-size: 1.5rem;
+    }
+}
+
+/* ABOUT-US SECTION */
+.about-us {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  padding: 3rem;
+  box-sizing: border-box;
+}
+
+/* inner content takes ~80% of the section height */
+.about-inner {
+  width: 100%;
+  max-width: 1600px;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Title */
+.about-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  color: #111;
+  font-weight: 700;
+  text-align: center;
+  font-size: 3rem;
+}
+
+/* Cards grid */
+.cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* Individual clickable card */
+.card {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transform-origin: center;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  box-shadow: 0 6px 18px rgba(17,17,17,0.06);
+  min-height: 0; /* allow flex/grid sizing */
+}
+
+/* Background image layer */
+.card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform-origin: center;
+  transition: transform 600ms cubic-bezier(.2,.9,.3,1);
+  will-change: transform;
+  filter: brightness(0.85);
+}
+
+/* Content overlay (text box bottom-left) */
+.card-text {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  right: 1rem;
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+.card-text h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.05rem;
+}
+.card-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  opacity: 0.95;
+}
+
+/* Hover / focus effects */
+.card:hover,
+.card:focus {
+  transform: scale(1.03);
+  box-shadow: 0 12px 30px rgba(17,17,17,0.12);
+  outline: none;
+}
+.card:hover .card-bg,
+.card:focus .card-bg {
+  transform: scale(1.12);
+}
+
+/* Make cards occupy good height */
+.card { min-height: 100%; }
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+
+  .about-us{
+    height: auto;
+    padding: 1rem;
+  }
+  /* stacked — give each card a comfortable height */
+  .card { min-height: 45vh; }
+  .about-inner { height: auto; } /* allow natural height for mobile */
+
+  .about-title{
+    font-size: 2rem;
+  }
+}
+
+/* Accessibility focus ring */
+.card:focus-visible {
+  box-shadow: 0 0 0 4px rgba(0,123,255,0.18), 0 12px 30px rgba(17,17,17,0.12);
+}
+
+/* Small touch tweak so taps feel responsive */
+.card:active .card-bg { transform: scale(1.06); transition-duration: 120ms; }
+
+
+footer{
+    display: flex;
+    padding: 3rem 3rem;
+    font-size: 1rem;
+    justify-content: space-between;
+}
+
+.footer-one{
+    display: flex;
+    gap: 0.1rem;
+    flex-direction: column;
+}
+
+.footer-one input[type="email"]{
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 60%;
+    margin-top: 1rem;
+}
+
+.footer-one button{
+    background-color: #111111;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+    width: 60%;
+}
+
+.footer-two{
+    display: flex;
+    gap: 3rem;
+    width: 60%;
+}
+
+.quick-links{
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+    width: 40%;
+}
+
+.quick-links ul{
+    list-style-type: none;
+    margin: 0;
+    /* padding: 0 1rem; */
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    gap: 0.6rem;
+}
+
+.quick-links h3{
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+footer ul li a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.contact-us{
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    /* padding: 1rem 1rem; */
+    /* background-color: #f9f9f9; */
+    color: black;;
+}
+
+.contact-us ul{
+    list-style-type: none;
+    margin: 0;
+    /* padding: 0 1rem; */
+    display: flex;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-decoration: none;
+    justify-content: space-between;
+}
+
+.contact-us ul li a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  footer{
+    flex-direction: column;
+    gap: 2rem;
+    padding: 3rem 1rem;
+  }
+
+  .footer-two{
+    flex-direction: column;
+    width: 100%;
+    gap: 1.5rem;
+  }
+}

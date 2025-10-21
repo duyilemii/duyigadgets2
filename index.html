@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyi Gadgets</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Condiment&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- <nav>
+        <h1>DUYI<br>GADGETS</h1>
+        <ul>
+            <li><a href="">Power Banks</a></li>
+            <li><a href="">Earpods</a></li>
+            <li><a href="">Headphones</a></li>
+            <li><a href="">Smart Watches</a></li>
+            <li><a href="">Smartphones</a></li>
+            <li><a href="">Laptops</a></li>
+            <li><a href="#about-us">About Us</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+        </ul>
+        <button>
+            <a href="cart.html">Cart</a>
+        </button>
+    </nav> -->
+          <!-- NAV (replace your existing nav block with this) -->
+    <nav id="main-nav">
+        <h1>DUYI GADGETS</h1>
+
+        <ul id="nav-list">
+            <!-- Power Banks (with submenu) -->
+            <li class="nav-item has-submenu">
+                <a href="">Power Banks</a>
+                <button class="sub-toggle" aria-expanded="false" aria-label="Expand Power Banks"></button>
+                <ul class="submenu">
+                    <li><a href="">Oraimo power bank</a></li>
+                    <li><a href="">New Age power banks</a></li>
+                    <li><a href="">Romoss power banks</a></li>
+                    <li><a href="">Baseus power banks</a></li>
+                    <li><a href="">Tecno power banks</a></li>
+                    <li><a href="">Itel power banks</a></li>
+                    <li><a href="">Infinix power banks</a></li>
+                </ul>
+            </li>
+
+            <!-- Earpods -->
+            <li class="nav-item has-submenu">
+            <a href="">Earpods</a>
+            <button class="sub-toggle" aria-expanded="false" aria-label="Expand Earpods"></button>
+            <ul class="submenu">
+                <li><a href="">Itel earpods</a></li>
+                <li><a href="">Oraimo earpods</a></li>
+                <li><a href="">New Age earpods</a></li>
+                <li><a href="">Baseus earpods</a></li>
+                <li><a href="">Romoss earpods</a></li>
+                <li><a href="">Tecno earpods</a></li>
+                <li><a href="">Apple earpods</a></li>
+            </ul>
+            </li>
+
+            <!-- Headphones -->
+            <li class="nav-item has-submenu">
+            <a href="">Headphones</a>
+            <button class="sub-toggle" aria-expanded="false" aria-label="Expand Headphones"></button>
+            <ul class="submenu">
+                <li><a href="">Baseus headphones</a></li>
+                <li><a href="">Sony headphones</a></li>
+                <li><a href="">Oraimo headphones</a></li>
+                <li><a href="">Tecno headphones</a></li>
+                <li><a href="">JBL headphones</a></li>
+            </ul>
+            </li>
+
+            <!-- Smart Watches -->
+            <li class="nav-item has-submenu">
+            <a href="">Smart Watches</a>
+            <button class="sub-toggle" aria-expanded="false" aria-label="Expand Smart Watches"></button>
+            <ul class="submenu">
+                <li><a href="">Oraimo smartwatches</a></li>
+                <li><a href="">Infinix smart watches</a></li>
+                <li><a href="">New Age smart watches</a></li>
+                <li><a href="">Green Lion smart watches</a></li>
+                <li><a href="">Apple smart watches</a></li>
+                <li><a href="">JBL smart watches</a></li>
+            </ul>
+            </li>
+
+            <li class="nav-item has-submenu">
+            <a href="">Smartphones</a>
+            <button class="sub-toggle" aria-expanded="false" aria-label="Expand Laptops"></button>
+            <ul class="submenu">
+                <li><a href="">Infinix smartphones</a></li>
+                <li><a href="">Itel smartphones</a></li>
+                <li><a href="">Iphones</a></li>
+                <li><a href="">Samsung smartphones</a></li>
+                <li><a href="">Tecno smartphones</a></li>
+                <li><a href="">Google smartphones</a></li>
+            </ul>
+            </li>
+
+            <!-- Laptops -->
+            <li class="nav-item has-submenu">
+            <a href="">Laptops</a>
+            <button class="sub-toggle" aria-expanded="false" aria-label="Expand Laptops"></button>
+            <ul class="submenu">
+                <li><a href="">Dell laptops</a></li>
+                <li><a href="">HP laptops</a></li>
+                <li><a href="">Apple laptops</a></li>
+                <li><a href="">Chromebooks</a></li>
+                <li><a href="">Samsung laptops</a></li>
+            </ul>
+            </li>
+
+            <li><a href="#about-us">About Us</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+            <li> <!-- original cart button preserved -->
+                <button id="cart-button">
+                    <a href="cart.html">Cart</a>
+                </button>
+            </li>
+        </ul>
+
+        <!-- hamburger (visible on mobile) -->
+        <button id="hamburger" aria-expanded="false" aria-label="Open menu">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+        </button>
+    </nav>
+
+    <section class="hero-section">
+        <h2>DUYI GADGETS</h2>
+        <p>Your one-stop shop for the latest and greatest in tech gadgets.</p>
+        <button>Shop Now</button>
+    </section>
+    <section class="popular-products">
+        <h2>Popular Products</h2>
+        <div class="product-cards">
+            <div class="product-card">
+                <img src="image/download (1).jpg" alt="Power Bank">
+                <h3>Power Bank</h3>
+                <p>$49.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/download.jpg" alt="Earpods">
+                <h3>Earpods</h3>
+                <p>$29.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/download (2).jpg" alt="Smart Watch">
+                <h3>Smart Watch</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/download (3).jpg" alt="Smart Watch">
+                <h3>Smart Watch</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/dell latitude.jpg" alt="Smart Watch">
+                <h3>Dell latitude</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/earpods pro.jpg" alt="Smart Watch">
+                <h3>Earpods Pro</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/headset.jpg" alt="Smart Watch">
+                <h3>Sony Headset</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/samsung.jpg" alt="Smart Watch">
+                <h3>Samsung S25 Ultra</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/headset.jpg" alt="Smart Watch">
+                <h3>Sony Headset</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <img src="image/headset.jpg" alt="Smart Watch">
+                <h3>Sony Headset</h3>
+                <p>$199.99</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </section>
+    <section class="coming-soon">
+        <h2>Coming <span>Soon</span></h2>
+        <p>Workspace Setup</p>
+    </section>
+
+    <section id="about-us" class="about-us" aria-labelledby="about-title">
+        <div class="about-inner">
+            <h2 id="about-title" class="about-title">Get to Know Us Better</h2>
+            <div class="cards">
+                <a class="card" href="#" role="button" aria-label="Our Story" data-url="/our-story">
+                    <div class="card-bg" style="background-image: url('image/ilias-chebbi-2gpfqhEFVZ8-unsplash.jpg')"></div>
+                    <div class="card-text">
+                        <h3>Our Story</h3>
+                        <p>From a small idea to a community-driven shop, we started with a simple promise: deliver quality gadgets people can rely on. We grow by listening to feedback, testing every product, and making tech easy to use for everyone.</p>
+                    </div>
+                </a>
+                <a class="card" href="#" role="button" aria-label="Our Promise" data-url="/our-promise">
+                    <div class="card-bg" style="background-image: url('image/boxed-water-is-better-tKft57SkKHo-unsplash.jpg');"></div>
+                    <div class="card-text">
+                        <h3>Our Promise</h3>
+                        <p>We’re committed to honest pricing, fast support, and carefully selected accessories that simplify everyday life: charged, connected, and ready when you are.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-one">
+            <h1>DUYI GADGETS</h1>
+            <h3>Stay in the loop</h3>
+            <p>Get exclusive offers, free giveaways, and special deals</p>
+            <input type="email">
+            <button>Subscribe</button>
+        </div>
+        <div class="footer-two">
+           <div class="quick-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="">Power Banks</a></li>
+                    <li><a href="">Earpods</a></li>
+                    <li><a href="">Headphones</a></li>
+                    <li><a href="">Smart Watches</a></li>
+                    <li><a href="">Smartphones</a></li>
+                    <li><a href="">Laptops</a></li>
+                    <li><a href="">About Us</a></li>
+                    <li><a href="">Contact Us</a></li>
+                </ul>
+            </div>
+            <div id="contact-us" class="contact-us">
+                <p>Phone:400-651-7000</p>
+                <p>Add : 15-18th Floor, Building 7B, Shenzhen International Innovation Valley, Xili Street, Nanshan District, Shenzhen, Guangdong, China</p>
+                <ul>
+                    <li><a href="">Facebook</a></li>
+                    <li><a href="">Twitter</a></li>
+                    <li><a href="">Instagram</a></li>
+                    <li><a href="">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script src="index.js"></script>
+</body>
+</html>
